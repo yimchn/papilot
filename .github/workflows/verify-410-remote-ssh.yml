@@ -1,0 +1,35 @@
+name: Verify Remote SSH candidate
+on:
+  push:
+    branches: [ci/410-remote-ssh]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  desktop:
+    uses: ./.github/workflows/desktop.yml
+    with:
+      quick: false
+  macos-ssh:
+    name: Connect to a macOS host through OpenSSH
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            engine/package-lock.json
+      - run: node scripts/check-install-scripts.mjs
+      - run: npm ci
+      - run: npm run setup:review
+      - run: npm run build
+      - run: npm run desktop:compile
+      - run: node scripts/desktop.mjs linux-payload
+      - run: bash scripts/check-desktop-ssh-macos.sh .desktop/wsl
