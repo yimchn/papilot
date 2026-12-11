@@ -4,8 +4,8 @@ module.exports = {
   // Universe pages open templates with papilot://new?template=<id>&version=<version>.
   protocols: [{ name: 'Papilot', schemes: ['papilot'] }],
   directories: { app: '.desktop/app', output: 'release/desktop', buildResources: 'desktop/assets' },
-  files: ['*.js', '*.mjs', '*.cjs', '*.html', '*.css', 'typeless-keyboard', 'package.json', '!node_modules{,/**/*}'],
-  asarUnpack: ['typeless-keyboard'],
+  files: ['*.js', '*.mjs', '*.cjs', '*.html', '*.css', 'ssh-askpass.exe', 'ssh-askpass.sh', 'typeless-keyboard', 'package.json', '!node_modules{,/**/*}'],
+  asarUnpack: ['typeless-keyboard', 'ssh-askpass.exe', 'ssh-askpass.sh', 'ssh-askpass.mjs'],
   extraResources: [
     { from: '.desktop/server', to: 'server' },
     // electron-builder's generic file copier skips root node_modules.
@@ -13,7 +13,7 @@ module.exports = {
     { from: '.desktop/runtime', to: 'runtime' },
     { from: 'desktop/assets/icon.png', to: 'desktop/assets/icon.png' },
     { from: 'desktop/assets/icon.ico', to: 'desktop/assets/icon.ico' },
-    ...(process.platform === 'win32' ? [{ from: '.desktop/wsl', to: 'wsl' }] : []),
+    { from: '.desktop/wsl', to: 'wsl' },
   ],
   asar: true,
   npmRebuild: false,

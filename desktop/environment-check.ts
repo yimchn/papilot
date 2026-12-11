@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { backendEnvironment, refreshWindowsPath } from './runtime.js';
 import { findCommand } from './platform.mjs';
-import { archiveInfo, distributions, linuxArgs, NODE, wslCommand, type Environment } from './wsl.js';
+import { archiveInfo, distributions, linuxArgs, NODE, wslCommand } from './wsl.js';
+import { type Environment } from './environment.js';
 
 export const setupLinks = {
   wsl: 'https://learn.microsoft.com/windows/wsl/install',
@@ -48,7 +49,7 @@ export function wslReport(output: string): EnvironmentReport {
     { id: 'tex', ready: values.get('tex') === '', detail: values.get('tex') || '' },
   ], canPrepare: node, prepared: values.get('prepared') === 'yes' };
 }
-export async function inspectEnvironment(environment: Environment, assets: string, root: string): Promise<EnvironmentReport> {
+export async function inspectEnvironment(environment: Exclude<Environment, { kind: 'ssh' }>, assets: string, root: string): Promise<EnvironmentReport> {
   if (environment.kind === 'wsl') {
     if (!(await distributions()).includes(environment.distribution)) throw new Error('Choose an installed WSL distribution.');
     const { id } = archiveInfo(assets);

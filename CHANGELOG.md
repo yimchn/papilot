@@ -4,6 +4,10 @@ Notable changes to Papilot, newest first. The format follows [Keep a Changelog](
 
 ## [Unreleased]
 
+### Added
+
+- Connect the desktop app to a remote Unix host such as Linux or macOS under **Settings → General → Environment → Remote SSH**. Papilot reads OpenSSH host aliases, prepares its server on the host, and opens remote papers in place. Git, TeX, and configured agents run on the SSH host.
+
 ## [0.16.0] - 2026-12-10
 
 Arrange workspace panels into draggable tab groups and detached windows, compare any saved version with your current manuscript PDF, discover and test custom Writer APIs or connect directly to MiniMax (`minimax.io` / `minimax.cn`), install native Windows ARM64 desktop builds, and rely on faster SyncTeX jumps, `\import` PDF diffs, and signed Git commits. See the [release notes](docs/releases/0.16.0/release-notes.md) for update instructions.

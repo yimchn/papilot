@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$PAPILOT_SSH_ASKPASS_NODE" "$PAPILOT_SSH_ASKPASS_SCRIPT" "$@"
